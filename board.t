@@ -80,7 +80,7 @@ pub fn down(height: usize, y: { y: usize | y < height }) -> { d: usize | d < hei
 pub fn population(board: &Board) -> usize {
     let cells = board.cells();
     let mut n: usize = 0;
-    for alive in it: cells invariant n + it.len() <= cells.len() {
+    for alive in cells {
         if *alive {
             n = n + 1;
         }
