@@ -73,11 +73,13 @@ t main.t --rule B36/S23       # HighLife
 t build -o life main.t
 ```
 
-`t` 0.89.0 or later; it fetches the t-libs packages `t.toml` names.
+`t` 0.140.0 or later, for its transcript; it fetches the t-libs packages
+`t.toml` names.
 `tests/run.sh` runs what CI runs: `t check --deny-warnings`, `t fmt
---check`, `t test`, the text output for a few command lines against
-`tests/expected.txt` (interpreted and compiled, each engine at several
-thread counts, which must all give the same board), and
+--check`, `t test`, which runs the text output for a few command lines
+against `main.run`, the transcript (compiled, then again interpreted, each
+engine at several thread counts, which must all give the same board), the
+bench against `tests/bench.txt`, but how long each engine took, and
 `tests/terminal.py`, which plays the compiled program on a pseudo-terminal
 with each engine and checks the terminal's put back as it was.
-`BLESS=1 tests/run.sh` rewrites the expected output.
+`BLESS=1 tests/run.sh` rewrites the transcript and `tests/bench.txt`.

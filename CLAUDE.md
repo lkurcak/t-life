@@ -17,11 +17,12 @@ of its purpose is to find out what using T is like, here for threads
 - Nothing in it panics: `#![warn(implicit_panics)]` with
   `--deny-warnings`. Keep it so; a test may `#[allow(implicit_panics)]`.
 - Tests get no `Os`, so no threads: the engines' agreeing is checked by
-  `tests/run.sh`'s transcript (`tests/expected.txt`), interpreted and
-  compiled, and `tests/terminal.py` (needs python3), which plays the
-  compiled program on a pseudo-terminal with each engine. `BLESS=1`
-  rewrites the expected transcript. The interpreted transcript takes about
-  half a minute.
+  transcript, `main.run`, which `t test` runs compiled and `tests/run.sh`
+  again interpreted, and `tests/terminal.py` (needs python3), which plays
+  the compiled program on a pseudo-terminal with each engine. `BLESS=1
+  tests/run.sh` rewrites the transcript and `tests/bench.txt`, what the
+  bench says, which a transcript can't hold, as it says how long each
+  engine took.
 - For races, build with `T_LANG_CFLAGS=-fsanitize=thread t build -o x
   main.t` and run the engines: clean as of 0.88.0.
 - CI pins a `t` release (`t-version` + `t-sha256` in .github/workflows/t.yml,

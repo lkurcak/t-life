@@ -36,7 +36,7 @@ Most of it went through the checker the first time:
   band's edge rows, in `Mutex`es, and the counters. `#[derive(Send,
   Sync)]` on `Shared`, `Edges` and `Band` said what was needed.
 - The three engines (`one`, `spawn`, `pool`) agree with each other at
-  every thread count (`tests/expected.txt`: 1, 3, 7 and 16 threads on a
+  every thread count (`main.run`: 1, 3, 7 and 16 threads on a
   board 10 rows high), and with an independent Python implementation on
   four rules. ThreadSanitizer and ASan/UBSan builds (`T_LANG_CFLAGS`) run
   clean.
@@ -154,6 +154,11 @@ agreeing is tested by running the program, in `tests/run.sh`, and its
 transcript. The unit tests are of what one thread does. A test that's
 given `Threads` alone, not the rest of the `Os`, would still be
 repeatable, if what it tests is: these are.
+
+**Since t 0.140.0** (t-lang step 132, transcripts): the transcript is
+`main.run`, beside `main.t`, which `t test` runs after the tests, so `t
+test` tests the engines' agreeing too, and `t test --bless` rewrites it.
+The bench stays the script's, as it says how long each engine took.
 
 ## Refinements can't be in a trait's methods — by design (fixed in t 0.101.0)
 
