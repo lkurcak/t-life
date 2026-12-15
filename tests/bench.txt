@@ -1,0 +1,5 @@
+B3/S23, 48 by 40, seed 1, 25 generations, up to 5 threads
+one ... ms   hash 5f84615483c0f55a
+spawn ... ms   hash 5f84615483c0f55a
+pool ... ms   hash 5f84615483c0f55a
+They agree.
