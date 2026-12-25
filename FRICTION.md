@@ -110,7 +110,16 @@ lose what's known of it. `main.t`'s `by` checks the board's size again
 after `pool::run`. docs/55 lists it ("nothing goes through a closure"); a
 closure called once, whose result is the call's, seems the easy case.
 
-## Waiting means spinning, with no hint — gap (mostly fixed in t 0.90.0)
+## Waiting means spinning, with no hint — gap (fixed in t 0.149.0)
+
+**Fixed in t 0.149.0** (t-lang step 141): a thread that waits at a
+`Barrier` or a `Mutex` sleeps, once it has looked a while, and
+`core::sync` has a `Condvar`. Played on a terminal for 4.8 s, the pool
+took 119 s of the processors' time paused and 168 s running; now it takes
+0.09 and 0.66. It costs something where the threads meet every twenty
+microseconds and there are many: on 512 × 512, 300 generations take 18 ms
+at 32 threads where they took 12. At 16 and fewer, and on 2048 × 2048,
+it's level.
 
 **Mostly fixed in t 0.90.0** (t-lang step 75): `core::sync::spin()` is
 public, and `core::sync::Barrier` is t-lang's, spinning with it; this
