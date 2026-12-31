@@ -252,6 +252,18 @@ Grid::from_fn(width, height, |_, _| rng.chance(percent))
 is refused the same way (t-lang `src/check.rs`, where a function's
 parameters are checked, compares names without skipping `_`).
 
+## A late frame sees no key — bug (fixed in t 0.154.3)
+
+**Fixed in t 0.154.3**: `raw.wait(deadline)` looks for a key once, even if
+`deadline` is past.
+
+It gave `false` without looking. `play` waits for the next key or the next
+frame, so once frames took longer than their 50 ms, every deadline was past,
+and no key stopped the program: not `q`, nor Ctrl-C, which is a key in raw
+mode. `--size 4000x2000 --engine one` did it. `play` also goes on from now
+when it's late, where it used to show frames with no wait until it had
+caught up.
+
 ## Small things — unsure
 
 - Counting in a `for` (`n = n + 1` for each live cell) can't be proved not

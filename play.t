@@ -2,6 +2,7 @@
 //! keys to pause, step, speed up, slow down, start again and quit.
 
 use alloc::string::String;
+use core::cmp::max;
 use core::fmt::Write;
 use core::num::saturating_add;
 use core::time::Duration;
@@ -69,7 +70,9 @@ pub fn play<E: Engine>(
         }
         let Some(b) = engine.board() else { return Ok(()) };
         draw(out, &b, show)?;
-        next = next.add(Duration::from_millis(FRAME_MS));
+        // From now, if this frame took longer than it's shown: the next ones
+        // don't hurry to catch up.
+        next = max(next.add(Duration::from_millis(FRAME_MS)), clock.now());
         if !wait(engine, show, raw, clock, rng, next, &b)? {
             return Ok(());
         }
